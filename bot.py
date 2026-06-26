@@ -1466,8 +1466,8 @@ def check_product_alerts():
                     
                     threshold = 3.0 if duration > 7 else 1.0
                     
-                    if days_remaining <= threshold and days_remaining >= 0:
-                        if p['telegram_id']:
+                    if days_remaining <= threshold:
+                        if days_remaining >= 0 and p['telegram_id']:
                             alert_text = (
                                 f"⚠️ **ការជូនដំណឹងអំពីផលិតផលជិតអស់! (Product Expiry Alert)**\n"
                                 f"━━━━━━━━━━━━━━━━━━\n"
@@ -1480,7 +1480,6 @@ def check_product_alerts():
                                 f"━━━━━━━━━━━━━━━━━━"
                             )
                             bot.send_message(p['telegram_id'], alert_text, parse_mode="Markdown")
-                        
                         db_execute("UPDATE purchases SET alert_sent = 1 WHERE id = ?", (p['id'],))
                 except Exception as e:
                     print(f"Error processing alert for purchase {p['id']}: {e}")
